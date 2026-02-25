@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme defaults (overridden by theme store from localStorage) */
+:root {
+  --theme-surface: #0f0f12;
+  --theme-surface-elevated: #18181c;
+  --theme-surface-overlay: #1e1e24;
+  --theme-ink-primary: #f4f4f5;
+  --theme-ink-secondary: #a1a1aa;
+  --theme-ink-muted: #71717a;
+  --theme-border: #27272a;
+  --theme-accent-event: #6366f1;
+  --theme-accent-class: #22c55e;
+  --theme-accent-assignment: #f59e0b;
+  --theme-accent-task: #ec4899;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-surface text-ink-primary font-sans antialiased;
+}
+
+/* Smooth scroll for calendar grid */
+.calendar-grid-scroll {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar but keep functionality (optional) */
+.calendar-grid-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.calendar-grid-scroll::-webkit-scrollbar-track {
+  @apply bg-surface-elevated;
+}
+.calendar-grid-scroll::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+.calendar-grid-scroll::-webkit-scrollbar-thumb:hover {
+  @apply bg-ink-muted;
+}
